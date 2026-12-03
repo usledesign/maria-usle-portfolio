@@ -1,0 +1,17 @@
+# macOS / Windows
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos de trabajo
+IMAGENES.md
+*.psd
+*.ai
+*.indd
+*.fig
+*.zip
+*.log
+
+# Editores
+.vscode/
+.idea/
