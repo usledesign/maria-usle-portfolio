@@ -11,7 +11,23 @@ mariausledesign@gmail.com · [Behance](https://www.behance.net/mariausle)
 
 ## About the site
 
-Static website: a single `index.html` plus an `img/` folder. No build step, no dependencies.
+Static website, no build step, no dependencies:
+
+```
+index.html            markup only; loads CSS in <head> and JS at the end of <body>
+css/
+  main.css            base styles
+  ajustes.css         later adjustments (cascade on top of main.css)
+  proyecto.css        project detail page
+js/
+  lib/                shared helpers that define globals (load first)
+  effects/            canvas/animation effects (sea, koi pond, fish, pointer…)
+  sections/           behaviour of each page section (work grid, carousel, about, project…)
+img/                  images
+```
+
+Scripts are classic (non-module) and share globals, so **their order in `index.html` matters**: it is the original execution order.
+
 Typefaces: Instrument Serif and Geist (Google Fonts).
 
 ## Rights
