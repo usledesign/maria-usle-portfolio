@@ -15,3 +15,7 @@ IMAGENES.md
 # Editores
 .vscode/
 .idea/
+
+# Claude Code (configuración local)
+.claude/
+CLAUDE.local.md
