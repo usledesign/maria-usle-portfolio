@@ -52,7 +52,7 @@ footer .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:var(--sy-s);justify-
 .btn{border:1px solid var(--ink);border-radius:99px;padding:13px 24px;transition:background .3s,color .3s;border-color:rgba(238,242,232,.55)}
 .btn:hover,.btn.main{background:var(--ink);color:var(--paper)}
 footer small{display:block;color:var(--grey);margin-top:var(--sy)}
-.hero{position:relative;place-items:center;text-align:center;overflow:hidden;touch-action:pan-y}
+.hero{position:relative;place-items:center;text-align:center;overflow:visible;overflow-x:clip;touch-action:pan-y}
 .hero .hcopy,.hero h1,.hero p{pointer-events:none;position:relative;z-index:4}
 #sea{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;mix-blend-mode:screen;opacity:.85;display:none}
 .fl{position:absolute;left:0;top:0;z-index:1;border-radius:14px;overflow:hidden;cursor:grab;touch-action:none;user-select:none;will-change:transform,filter;opacity:0;transition:opacity 1.2s;border:1px solid rgba(255,255,255,.25);box-shadow:0 24px 46px -22px rgba(0,0,0,.7)}
@@ -150,7 +150,7 @@ header{background:rgba(9,22,18,.55)}
 .hero{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;min-height:calc(82vh - 60px);padding:6vh 0 0;gap:0}
 
 .hero h1{margin:0 auto}
-.car{position:relative;z-index:5;margin-top:auto;padding:56px 0 56px;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none}
+.car{position:relative;z-index:5;margin-top:auto;padding:56px 0 56px;overflow:visible;overflow-x:clip;cursor:grab;touch-action:pan-y;user-select:none}
 .car:active{cursor:grabbing}
 .track{display:flex;align-items:flex-end;gap:clamp(16px,2vw,32px);width:max-content;will-change:transform;padding-left:3vw}
 .cs{flex:none;margin:0;transform-origin:50% 60%;will-change:transform,filter,opacity}
@@ -160,6 +160,7 @@ header{background:rgba(9,22,18,.55)}
 /* lotus interactivo + sombra de sección */
 .fl.lotus{border:0;box-shadow:none;border-radius:0;overflow:visible;background:none;filter:drop-shadow(0 14px 14px rgba(0,0,0,.45))}
 .fl.lotus::after{display:none}
+#pads{position:fixed;inset:0;z-index:1;pointer-events:none}#pads .fl{pointer-events:auto}#pads.off .fl{pointer-events:none}body.pv #pads{display:none}
 #shade{position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(120vmax 90vmax at 50% 40%,rgba(2,9,7,.55),rgba(1,6,5,.82));opacity:0}
 @media(prefers-reduced-motion:reduce){.rp{display:none}}
 /* filtros: punto rosa que florece */

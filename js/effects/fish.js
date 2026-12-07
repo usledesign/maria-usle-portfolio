@@ -6,15 +6,15 @@ const now=()=>performance.now(),T0=now,M=12,W=()=>window.__water;
 const cx=v=>Math.max(M,Math.min(innerWidth-M,v)),cy=v=>Math.max(-4000,Math.min(innerHeight+4000,v));let sy0=scrollY,offT=0;
 function visible(){return[...document.querySelectorAll(SEL)].filter(e=>{const r=e.getBoundingClientRect();return r.width>8&&r.bottom>70&&r.top<innerHeight&&r.right>0&&r.left<innerWidth})}
 // esquina de una pieza en coordenadas de pantalla
-function corner(it,sx,sy){const hr=W().hero.getBoundingClientRect();return[hr.left+it.x+sx*(it.ww/2+6),hr.top+it.y+sy*(it.hh/2+6)]}
+function corner(it,sx,sy){const hr=it.fix?{left:0,top:0}:W().hero.getBoundingClientRect();return[hr.left+it.x+sx*(it.ww/2+6),hr.top+it.y+sy*(it.hh/2+6)]}
 function point(){if(!tgt)return null;
  if(tgt.item){const c=corner(tgt.item,tgt.sx,tgt.sy);if(c[1]<70||c[1]>innerHeight-10||c[0]<10||c[0]>innerWidth-10)return null;return c}
  if(tgt.el){const r=tgt.el.getBoundingClientRect();if(r.bottom<70||r.top>innerHeight)return null;return[cx(r.left+r.width*tgt.u),cy(r.top+r.height*tgt.v)]}
  return[tgt.x,tgt.y]}
 function stopPush(){push=null;f.classList.remove('front')}
 function pick(){stopPush();const T1=now();if(y<40||y>innerHeight){if(!offT)offT=T1;if(T1-offT<6500){mode='wander';tgt={x:cx(x+(Math.random()-.5)*520),y:y+(Math.random()-.5)*320};return}}else offT=0;const w=W(),hr=w&&w.hero.getBoundingClientRect();
- if(w&&hr.bottom>innerHeight*.45&&hr.top<innerHeight*.3&&!w.busy()&&Math.random()<.35){
-  const it=w.items[Math.random()*w.items.length|0],hx=hr.width/2-it.x,hy=hr.height/2-it.y,hl=Math.hypot(hx,hy)||1,an=Math.random()*6.28;
+ if(w&&hr.bottom>innerHeight*.45&&hr.top<innerHeight*.3&&!w.busy()&&(!window.__kop||window.__kop()>=.5)&&Math.random()<.35){
+  const it=w.items[Math.random()*w.items.length|0],hx=hr.width/2-(it.fix?it.x-hr.left:it.x),hy=hr.height/2-(it.fix?it.y-hr.top:it.y),hl=Math.hypot(hx,hy)||1,an=Math.random()*6.28;
   let dx=Math.cos(an)+hx/hl*.7,dy=Math.sin(an)+hy/hl*.7;const dl=Math.hypot(dx,dy)||1;dx/=dl;dy/=dl;
   const ok=(sx,sy)=>{const c=corner(it,sx,sy);return c[0]>M+2&&c[0]<innerWidth-M-2&&c[1]>74&&c[1]<innerHeight-M-2};
   if(!ok(dx>0?-1:1,dy>0?-1:1))dx=-dx;if(!ok(dx>0?-1:1,dy>0?-1:1))dy=-dy;
