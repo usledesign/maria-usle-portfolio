@@ -54,6 +54,8 @@ function loop(now){requestAnimationFrame(loop);if(hidden)return;const T=(now-T0)
 const heroEl=document.querySelector('.hero'),shade=document.getElementById('shade');let kop=1;
 const fade=()=>{const hh=heroEl.offsetHeight||innerHeight;kop=Math.max(0,Math.min(1,1-(scrollY-hh*.25)/(hh*.45)));kc.style.opacity=(.8*kop).toFixed(2);kc.style.visibility=kop<.01?'hidden':'visible';
  shade.style.opacity=Math.max(0,Math.min(1,(scrollY-hh*.35)/(hh*.55))).toFixed(2)};addEventListener('scroll',fade,{passive:true});addEventListener('resize',fade);fade();
+// visibilidad de los peces (1 arriba del todo -> 0 al bajar); los nenúfares usan la misma curva
+window.__kop=()=>{const hh=heroEl.offsetHeight||innerHeight;return Math.max(0,Math.min(1,1-(scrollY-hh*.25)/(hh*.45)))}; // calculada al momento: no depende del orden de los listeners de scroll
 
 const ac=document.getElementById('ascii'),ax=ac.getContext('2d'),oc=document.createElement('canvas'),ox=oc.getContext('2d',{willReadFrequently:true});const CS=9;let acols,arows,af=0;
 const CH=['.','-','+','*','#','%'];
