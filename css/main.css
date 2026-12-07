@@ -58,7 +58,7 @@ footer small{display:block;color:var(--grey);margin-top:var(--sy)}
 .fl{position:absolute;left:0;top:0;z-index:1;border-radius:14px;overflow:hidden;cursor:grab;touch-action:none;user-select:none;will-change:transform,filter;opacity:0;transition:opacity 1.2s;border:1px solid rgba(255,255,255,.25);box-shadow:0 24px 46px -22px rgba(0,0,0,.7)}
 .fl.show{opacity:1}.fl.round{border-radius:50%}
 
-.fl::after{content:'';position:absolute;inset:0;opacity:var(--dep,0);background:linear-gradient(180deg,rgba(40,110,100,.3),rgba(8,40,36,.8))}
+
 .fl:active{cursor:grabbing}
 @media(max-width:620px){.hero{place-items:start center;}}
 .hcard{flex:none;break-inside:avoid;margin:0 0 6vh;width:100%}
@@ -159,7 +159,7 @@ header{background:rgba(9,22,18,.55)}
 @media(max-width:620px){.hero{padding-top:7vh}.hero .hcopy{margin-bottom:3vh}}
 /* lotus interactivo + sombra de sección */
 .fl.lotus{border:0;box-shadow:none;border-radius:0;overflow:visible;background:none;filter:drop-shadow(0 14px 14px rgba(0,0,0,.45))}
-.fl.lotus::after{display:none}
+
 #pads{position:fixed;inset:0;z-index:1;pointer-events:none}#pads .fl{pointer-events:auto}#pads.off .fl{pointer-events:none}body.pv #pads{display:none}
 #shade{position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(120vmax 90vmax at 50% 40%,rgba(2,9,7,.55),rgba(1,6,5,.82));opacity:0}
 @media(prefers-reduced-motion:reduce){.rp{display:none}}
