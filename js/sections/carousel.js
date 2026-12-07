@@ -1,6 +1,6 @@
 (()=>{const tr=document.getElementById('track'),car=document.getElementById('car');
 const HS=[.46,.36,.3,.42,.33,.4,.28,.44,.34];
-const frag=n=>W.forEach(([t,sub,y,a],i)=>{const f=document.createElement('figure');f.className='cs';const h=HS[i%HS.length];f.style.setProperty('--h',`clamp(${Math.round(h*420)}px,${(h*22).toFixed(1)}vw,${Math.round(h*620)}px)`);f.innerHTML=`<img src="${a}" alt="${t}"><figcaption>${t}</figcaption>`;tr.appendChild(f)});
+const frag=n=>PROJECTS.forEach(({title:t,cover:a},i)=>{const f=document.createElement('figure');f.className='cs';const h=HS[i%HS.length];f.style.setProperty('--h',`clamp(${Math.round(h*420)}px,${(h*22).toFixed(1)}vw,${Math.round(h*620)}px)`);f.innerHTML=`<img src="${a}" alt="${t}"><figcaption>${t}</figcaption>`;tr.appendChild(f)});
 frag();frag();
 let x=0,v=-.5,drag=false,lx=0,half=0,hov=false;
 const meas=()=>{half=tr.scrollWidth/2};addEventListener('load',meas);addEventListener('resize',meas);[...tr.querySelectorAll('img')].forEach(i=>i.addEventListener('load',meas));meas();

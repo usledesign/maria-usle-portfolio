@@ -20,6 +20,7 @@ css/
   ajustes.css         later adjustments (cascade on top of main.css)
   proyecto.css        project detail page
 js/
+  data.js             projects: cards, carousel and project pages (edit here to add/change a project)
   lib/                shared helpers that define globals (load first)
   effects/            canvas/animation effects (sea, koi pond, fish, pointer…)
   sections/           behaviour of each page section (work grid, carousel, about, project…)
