@@ -9,7 +9,7 @@ function layer(z,CS,op,blur,paint){const c=document.createElement('canvas');c.se
  return{c,frame}}
 const num='(-?[\\d.]+(?:e-?\\d+)?)';
 // ---- nenúfares
-const hero=document.querySelector('.hero'),imgs=new Map();
+const imgs=new Map();
 function getImg(o){let r=imgs.get(o);if(r)return r;const sv=o.e.querySelector('svg');if(!sv)return null;
  const s=sv.outerHTML.replace(/width="100%"/,'width="260"').replace(/height="100%"/,'height="260"').replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
  const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);r={im,a:0};imgs.set(o,r);return r}
@@ -17,10 +17,10 @@ const reL=new RegExp(`translate\\(${num}px,\\s*${num}px\\)\\s*rotate\\(${num}deg
 const L=layer(-2,8,.95,.4,(g,VW,VH)=>{const w=window.__water;if(!w||document.body.classList.contains('pv'))return false;
  // misma visibilidad que los peces: fijos en pantalla, desvaneciéndose al bajar
  const k=window.__kop?window.__kop():1;L.c.style.opacity=(.95*k).toFixed(2);if(k<.01)return false;
- const hr=hero.getBoundingClientRect();g.save();
+ g.save();
  w.items.forEach(o=>{if(!o.e.classList.contains('lotus'))return;const r=getImg(o);if(!r||!r.im.complete||!r.im.naturalWidth)return;if(o.e.classList.contains('show')){if(!r.t0)r.t0=performance.now();r.a=Math.min(1,(performance.now()-r.t0)/900)}
   const m=reL.exec(o.e.style.transform);if(!m)return;const tx=+m[1],ty=+m[2],rot=+m[3],sc=+m[4],dep=Math.max(0,+(o.e.style.getPropertyValue('--dep')||0));
-  g.save();g.globalAlpha=r.a*(1-dep*.45);g.translate((o.fix?0:hr.left)+tx+o.ww/2,(o.fix?0:hr.top)+ty+o.hh/2);g.rotate(rot*Math.PI/180);g.scale(sc,sc);
+  g.save();g.globalAlpha=r.a*(1-dep*.45);g.translate(tx+o.ww/2,ty+o.hh/2);g.rotate(rot*Math.PI/180);g.scale(sc,sc);
   g.filter='brightness(2.1) saturate(1.3)';g.drawImage(r.im,-o.ww/2,-o.hh/2,o.ww,o.hh);g.restore()});
  g.restore()});
 // ---- pececillo del cursor
@@ -31,6 +31,7 @@ addEventListener('scroll',()=>lsT=performance.now(),{passive:true});
 const F=layer(-3,6,1,.4,(g,VW,VH)=>{
  // al hacer scroll el pez se desplaza con la página: el cuerpo entero se mueve con él (si no, la cabeza tira de la cola a saltos)
  const dsy=scrollY-lsy;lsy=scrollY;if(ch&&dsy)ch.forEach(p=>p.y-=dsy);
+ const A=window.__sfA?window.__sfA():1;F.c.style.opacity=A.toFixed(2);if(A<.01)return false;
  const m=reF.exec(cf.style.transform);if(!m)return false;const hx=+m[1]+22,hy=+m[2]+12.5,T=performance.now()/1000;
  F.c.style.zIndex=-3;
  if(!ch){ch=[];for(let k=0;k<=NS;k++)ch.push({x:hx-k*SG,y:hy})}
