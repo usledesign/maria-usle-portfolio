@@ -427,3 +427,5 @@ footer .btn:hover{transform:translateY(-2px);color:var(--ink)}
 .mq.all .mq-all{display:flex;animation:cvin .6s cubic-bezier(.16,1,.3,1) both}
 /* animaciones en pausa mientras su sección no se ve (core.js marca .offscreen) */
 .offscreen,.offscreen *,.offscreen::before,.offscreen::after,.offscreen ::before,.offscreen ::after{animation-play-state:paused!important}
+/* sin cursor de escritura al hacer clic en el texto (Chrome lo muestra con la navegación con cursor, F7); se mantiene en campos editables */
+body{caret-color:transparent}input,textarea,[contenteditable]{caret-color:auto}
