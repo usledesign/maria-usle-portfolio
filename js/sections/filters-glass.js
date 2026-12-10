@@ -9,5 +9,8 @@ bs.forEach(b=>{const pad=b.querySelector('.pad');if(!pad)return;const c=document
   const t=st.a,d=new Uint8ClampedArray([Math.round(190+34*t),Math.round(200-114*t),Math.round(205-62*t),Math.round(70+185*t)]);
   cx.clearRect(0,0,B,B);window.__glass.draw(cx,ec,d,1,1,CS,.35+.65*t,10)}
  b.__pd=draw});
-(function loop(){if(!document.hidden)bs.forEach(b=>b.__pd&&b.__pd());requestAnimationFrame(loop)})();
+// el bucle solo corre mientras los filtros están en pantalla
+let on=false,run=false;
+function loop(){if(!on){run=false;return}if(!document.hidden)bs.forEach(b=>b.__pd&&b.__pd());requestAnimationFrame(loop)}
+onScreen(document.getElementById('filters')||bs[0],v=>{on=v;if(v&&!run){run=true;requestAnimationFrame(loop)}});
 })();

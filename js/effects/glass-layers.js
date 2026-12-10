@@ -1,11 +1,11 @@
 (()=>{
 function layer(z,CS,op,blur,paint){const c=document.createElement('canvas');c.setAttribute('aria-hidden','true');c.style.cssText=`position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:${z};opacity:${op}`;document.body.appendChild(c);
- const cx=c.getContext('2d'),bc=document.createElement('canvas'),bx=bc.getContext('2d'),oc=document.createElement('canvas'),ox=oc.getContext('2d',{willReadFrequently:true});let VW,VH,cols,rows,f=0;
- function size(){VW=innerWidth;VH=innerHeight;c.width=bc.width=VW;c.height=bc.height=VH;cols=Math.ceil(VW/CS);rows=Math.ceil(VH/CS);oc.width=cols;oc.height=rows}
+ const cx=c.getContext('2d'),bc=document.createElement('canvas'),bx=bc.getContext('2d'),G=window.__glass,sample=G.sampler();let VW,VH,cols,rows,f=0,rect=null,dirty=false;
+ function size(){VW=innerWidth;VH=innerHeight;c.width=bc.width=VW;c.height=bc.height=VH;cols=Math.ceil(VW/CS);rows=Math.ceil(VH/CS);rect=null;dirty=false}
  size();addEventListener('resize',size);
- function frame(all){if(document.hidden)return;if(++f%2&&!all)return;bx.clearRect(0,0,VW,VH);const any=paint(bx,VW,VH);if(any===false){cx.clearRect(0,0,VW,VH);return}
-  ox.clearRect(0,0,cols,rows);ox.imageSmoothingEnabled=true;ox.filter=`blur(${blur}px)`;ox.drawImage(bc,0,0,cols,rows);ox.filter='none';const d=ox.getImageData(0,0,cols,rows).data;
-  cx.clearRect(0,0,VW,VH);window.__glass.draw(cx,oc,d,cols,rows,CS,1,14)}
+ // solo se borra lo que se pintó; con la capa oculta (paint() === false) se borra una vez y el lienzo deja de tocarse
+ function frame(all){if(document.hidden)return;if(++f%2&&!all)return;if(dirty)bx.clearRect(0,0,VW,VH);dirty=false;const any=paint(bx,VW,VH);if(any===false){if(rect){G.clear(cx,rect);rect=null}return}
+  dirty=true;const{low,data}=sample(bc,cols,rows,blur);G.clear(cx,rect);rect=G.draw(cx,low,data,cols,rows,CS,1,14)}
  return{c,frame}}
 const num='(-?[\\d.]+(?:e-?\\d+)?)';
 // ---- nenúfares
@@ -24,8 +24,8 @@ const L=layer(-2,8,.95,.4,(g,VW,VH)=>{const w=window.__water;if(!w||document.bod
   g.filter='brightness(2.1) saturate(1.3)';g.drawImage(r.im,-o.ww/2,-o.hh/2,o.ww,o.hh);g.restore()});
  g.restore()});
 // ---- pececillo del cursor
-const cf=document.getElementById('cfish'),cft=document.getElementById('cft');
-const reF=new RegExp(`translate\\(${num}px,\\s*${num}px\\)\\s*rotate\\(${num}rad\\)\\s*scaleY\\(${num}\\)`),reT=new RegExp(`rotate\\(${num}`);
+const cf=document.getElementById('cfish');
+const reF=new RegExp(`translate\\(${num}px,\\s*${num}px\\)\\s*rotate\\(${num}rad\\)\\s*scaleY\\(${num}\\)`);
 const KP=['#fff4e6','#fff4e6','#95245c','#95245c','#fff4e6','#95245c','#95245c','#fff4e6','#95245c','#fff4e6','#fff4e6'];let ch=null,lsy=scrollY,lsT=-1e4;const NS=10,SG=8.6;
 addEventListener('scroll',()=>lsT=performance.now(),{passive:true});
 const F=layer(-3,6,1,.4,(g,VW,VH)=>{
@@ -33,7 +33,6 @@ const F=layer(-3,6,1,.4,(g,VW,VH)=>{
  const dsy=scrollY-lsy;lsy=scrollY;if(ch&&dsy)ch.forEach(p=>p.y-=dsy);
  const A=window.__sfA?window.__sfA():1;F.c.style.opacity=A.toFixed(2);if(A<.01)return false;
  const m=reF.exec(cf.style.transform);if(!m)return false;const hx=+m[1]+22,hy=+m[2]+12.5,T=performance.now()/1000;
- F.c.style.zIndex=-3;
  if(!ch){ch=[];for(let k=0;k<=NS;k++)ch.push({x:hx-k*SG,y:hy})}
  ch[0].x=hx;ch[0].y=hy;for(let k=1;k<=NS;k++){const p=ch[k],q=ch[k-1];let dx=p.x-q.x,dy=p.y-q.y;const l=Math.hypot(dx,dy)||1;p.x=q.x+dx/l*SG;p.y=q.y+dy/l*SG}
  const n=NS,len=n*SG;
@@ -44,7 +43,6 @@ const F=layer(-3,6,1,.4,(g,VW,VH)=>{
   const t=k/n,off=Math.sin(T*3.4-k*.55)*SG*.3*t,x=p.x-ay*off,y=p.y+ax*off,rad=len*(.1*(1-Math.pow(t,1.5))+.014)*(k<2?.75+.15*k:1);
   if(k==2||k==3){g.fillStyle='#fff4e6';g.globalAlpha=.7;for(const sd of[-1,1]){g.beginPath();g.ellipse(x-ay*sd*rad*1.6,y+ax*sd*rad*1.6,rad*1.5,rad*.5,Math.atan2(ay,ax)+sd*.8,0,7);g.fill()}g.globalAlpha=1}
   g.fillStyle=KP[k];g.beginPath();g.arc(x,y,rad,0,7);g.fill()}});
-document.head.insertAdjacentHTML('beforeend','<style>.fl.lotus svg{opacity:0!important}.fl.lotus{filter:none!important}#cfish{visibility:hidden}</style>');
 // mientras hay scroll, el pez se dibuja a 60 fps
 if(!RM)(function lp(){requestAnimationFrame(lp);L.frame();F.frame(performance.now()-lsT<300)})();
 })();

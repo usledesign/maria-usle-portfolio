@@ -1,7 +1,6 @@
 (()=>{const f=document.getElementById('cfish'),tail=document.getElementById('cft');
 const SEL='.fl,h1,h2,.hcard .m,.ill .m,.pump,.btn,.about img,.filters button,.plate,.lcd';
 let x=innerWidth*.7,y=innerHeight*.6,vx=0,vy=0,a=Math.PI,t=0,mode='wander',tgt=null,until=0,push=null;
-f.classList.add('on');
 const now=()=>performance.now(),T0=now,M=12,W=()=>window.__water;
 const cx=v=>Math.max(M,Math.min(innerWidth-M,v)),cy=v=>Math.max(-4000,Math.min(innerHeight+4000,v));let sy0=scrollY,offT=0,lastS=-1e4,back=0;
 // zona: 'hero' = en la portada, fijo en pantalla y desvaneciéndose con los peces grandes; 'hidden' = desvanecido, esperando 1,5 s; 'page' = vive en la página
@@ -15,7 +14,7 @@ function point(){if(!tgt)return null;
  if(tgt.item){const c=corner(tgt.item,tgt.sx,tgt.sy);if(c[1]<70||c[1]>innerHeight-10||c[0]<10||c[0]>innerWidth-10)return null;return c}
  if(tgt.el){const r=tgt.el.getBoundingClientRect();if(r.bottom<70||r.top>innerHeight)return null;return[cx(r.left+r.width*tgt.u),cy(r.top+r.height*tgt.v)]}
  return[tgt.x,tgt.y]}
-function stopPush(){push=null;f.classList.remove('front')}
+function stopPush(){push=null}
 function pick(){stopPush();const T1=now();
  // con scroll reciente: deambula alrededor de su sitio en la página, sin perseguir lo que hay en pantalla
  if(calm()){mode='wander';tgt={x:cx(x+(Math.random()-.5)*220),y:y+(Math.random()-.5)*140};return}
@@ -58,7 +57,7 @@ pick();
  x=Math.max(-80,Math.min(innerWidth+80,x+vx));y=cy(y+vy);
  if(mode=='approach'&&T>until){pick()}
  else if(mode=='approach'&&d<18&&Math.hypot((point()||[1e4,1e4])[0]-x,(point()||[1e4,1e4])[1]-y)>24){}
- else if(mode=='approach'&&d<18){const w=W();if(w&&!w.busy()&&!tgt.item.drag){mode='push';until=T+1800+Math.random()*1700;f.classList.add('front')}else pick()}
+ else if(mode=='approach'&&d<18){const w=W();if(w&&!w.busy()&&!tgt.item.drag){mode='push';until=T+1800+Math.random()*1700}else pick()}
  else if((mode=='wander'||mode=='call')&&d<14){const was=mode;mode=was=='call'?'rest':'inspect';until=T+(was=='call'?2500:1200+Math.random()*1800);const q=point();tgt={x:q[0],y:q[1]}}
  // orientación: al empujar mira hacia donde empuja
  const sp=Math.hypot(vx,vy),ta=mode=='push'?Math.atan2(tgt.dy,tgt.dx):Math.atan2(vy,vx);
