@@ -49,7 +49,7 @@ footer small{display:block;color:var(--grey);margin-top:var(--sy)}
 .hero{position:relative;place-items:center;text-align:center;overflow:visible;overflow-x:clip;touch-action:pan-y}
 .hero .hcopy,.hero h1,.hero p{pointer-events:none;position:relative;z-index:4}
 #sea{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;mix-blend-mode:screen;opacity:.85;display:none}
-.fl{position:absolute;left:0;top:0;z-index:1;border-radius:14px;overflow:hidden;cursor:grab;touch-action:none;user-select:none;will-change:transform,filter;opacity:0;transition:opacity 1.2s;border:1px solid rgba(255,255,255,.25);box-shadow:0 24px 46px -22px rgba(0,0,0,.7)}
+.fl{position:absolute;left:0;top:0;z-index:1;border-radius:14px;overflow:hidden;cursor:grab;touch-action:none;user-select:none;will-change:transform;opacity:0;transition:opacity 1.2s;border:1px solid rgba(255,255,255,.25);box-shadow:0 24px 46px -22px rgba(0,0,0,.7)}
 .fl.show{opacity:1}.fl.round{border-radius:50%}
 
 
@@ -61,8 +61,8 @@ footer small{display:block;color:var(--grey);margin-top:var(--sy)}
 
 .hcard:hover .m img{transform:scale(1.04)}.hcard:hover .m img+img{opacity:1}
 
-#cfish{position:fixed;left:0;top:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .4s;filter:drop-shadow(0 4px 4px rgba(36,37,42,.25))}
-#cfish.on{opacity:1}#cfish.front{z-index:100}
+/* guía invisible del pececillo: glass-layers lo dibuja en su lienzo a partir de su posición */
+#cfish{position:fixed;left:0;top:0;z-index:0;pointer-events:none;visibility:hidden}
 #cfish svg{display:block;overflow:visible}
 @media(pointer:coarse){#cfish svg{width:34px;height:19px}}
 
@@ -145,7 +145,7 @@ h1,h2,h3{font-weight:400}
 .hero h1{margin:0 auto}
 @media(max-width:620px){.hero{padding-top:7vh}.hero .hcopy{margin-bottom:3vh}}
 /* lotus interactivo + sombra de sección */
-.fl.lotus{border:0;box-shadow:none;border-radius:0;overflow:visible;background:none;filter:drop-shadow(0 14px 14px rgba(0,0,0,.45))}
+.fl.lotus{border:0;box-shadow:none;border-radius:0;overflow:visible;background:none}.fl.lotus svg{opacity:0} /* glass-layers los dibuja como baldosas */
 
 #pads{position:fixed;inset:0;z-index:1;pointer-events:none}#pads .fl{pointer-events:auto}#pads.off .fl{pointer-events:none}body.pv #pads{display:none}
 #shade{position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(120vmax 90vmax at 50% 40%,rgba(2,9,7,.55),rgba(1,6,5,.82));opacity:0}
@@ -425,3 +425,5 @@ footer .btn:hover{transform:translateY(-2px);color:var(--ink)}
 .mq-all span:not(:last-child)::after{content:'';width:6px;height:6px;border-radius:50%;background:#95245c;margin:0 14px}
 .mq.all .mq-w{display:none}
 .mq.all .mq-all{display:flex;animation:cvin .6s cubic-bezier(.16,1,.3,1) both}
+/* animaciones en pausa mientras su sección no se ve (core.js marca .offscreen) */
+.offscreen,.offscreen *{animation-play-state:paused}
