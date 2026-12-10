@@ -60,9 +60,9 @@ const fade=()=>{const hh=heroEl.offsetHeight||innerHeight;kop=Math.max(0,Math.mi
 // visibilidad de los peces (1 arriba del todo -> 0 al bajar); los nenúfares usan la misma curva
 window.__kop=()=>{const hh=heroEl.offsetHeight||innerHeight;return Math.max(0,Math.min(1,1-(scrollY-hh*.25)/(hh*.45)))}; // calculada al momento: no depende del orden de los listeners de scroll
 
-const ac=document.getElementById('ascii'),ax=ac.getContext('2d'),oc=document.createElement('canvas'),ox=oc.getContext('2d',{willReadFrequently:true});const CS=cfg().koi.celda;let acols,arows,af=0;
-function asciiSize(){ac.width=VW;ac.height=VH;acols=Math.ceil(VW/CS);arows=Math.ceil(VH/CS);oc.width=acols;oc.height=arows}
-function asciiDraw(){if(++af%2)return;if(!acols)asciiSize();ox.clearRect(0,0,acols,arows);ox.imageSmoothingEnabled=true;ox.filter='blur(.4px)';ox.drawImage(kc,0,0,acols,arows);ox.filter='none';const d=ox.getImageData(0,0,acols,arows).data;ax.clearRect(0,0,VW,VH);window.__glass.draw(ax,oc,d,acols,arows,CS,1,14)}
+const ac=document.getElementById('ascii'),ax=ac.getContext('2d'),sample=window.__glass.sampler();const CS=cfg().koi.celda;let acols,arows,af=0,arect=null;
+function asciiSize(){ac.width=VW;ac.height=VH;acols=Math.ceil(VW/CS);arows=Math.ceil(VH/CS);arect=null}
+function asciiDraw(){if(++af%2)return;if(!acols)asciiSize();const{low,data}=sample(kc,acols,arows,.4);window.__glass.clear(ax,arect);arect=window.__glass.draw(ax,low,data,acols,arows,CS,1,14)}
 const fade2=()=>{ac.style.opacity=(1*kop).toFixed(2);ac.style.visibility=kop<.01?'hidden':'visible'};addEventListener('scroll',fade2,{passive:true});fade2();addEventListener('resize',()=>{asciiSize()});
 size();addEventListener('resize',()=>{size();if(RM)renderKoi(0)});
 if(RM)renderKoi(0);else requestAnimationFrame(loop);
