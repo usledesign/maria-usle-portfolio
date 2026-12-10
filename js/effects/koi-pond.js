@@ -53,7 +53,7 @@ function koiSep(dt){for(let a=0;a<koi.length;a++)for(let b=a+1;b<koi.length;b++)
 function koiFrame(now){const dt=Math.min(.1,(now-lt)/1000),T=(now-T0)/1000;lt=now;kx.clearRect(0,0,kc.width,kc.height);koi.forEach(k=>stepKoi(k,dt,T));koiSep(dt);renderKoi(T);asciiDraw()}
 function loop(now){requestAnimationFrame(loop);if(hidden)return;const T=(now-T0)/1000;
  if(now-last>=1000/cfg().koi.fps-4){ // margen: a 60 Hz dos fotogramas son 33,3 ms justos y sin él se saltaba a 50 ms
- last=now;if(kop>.01)koiFrame(now);rainFrame(now)}}
+ last=now;if(kop>.01&&koi.length)koiFrame(now);rainFrame(now)}} // sin koi (móvil) no se dibujan ni se muestrean las baldosas
 const heroEl=document.querySelector('.hero'),shade=document.getElementById('shade');let kop=1;
 const fade=()=>{const hh=heroEl.offsetHeight||innerHeight;kop=Math.max(0,Math.min(1,1-(scrollY-hh*.25)/(hh*.45)));
  shade.style.opacity=Math.max(0,Math.min(1,(scrollY-hh*.35)/(hh*.55))).toFixed(2)};addEventListener('scroll',fade,{passive:true});addEventListener('resize',fade);fade();
