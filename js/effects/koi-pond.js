@@ -35,12 +35,16 @@ function renderKoi(T){const deep=koi.filter(k=>k.deep);
   x0=Math.max(0,Math.floor(x0));y0=Math.max(0,Math.floor(y0));x1=Math.min(dc.width,Math.ceil(x1));y1=Math.min(dc.height,Math.ceil(y1));
   dr=[0,0,dc.width,dc.height];if(x1>x0&&y1>y0){dr=[x0,y0,x1-x0,y1-y0];kx.filter='brightness(.75) blur(1.2px)';kx.drawImage(dc,x0,y0,x1-x0,y1-y0,x0,y0,x1-x0,y1-y0);kx.filter='none'}}
  koi.forEach(k=>{if(!k.deep)drawKoi(kx,k,T)})}
-let drops=[];let nextDrop=cfg().lluvia.primeraGota,last=0,lk=0,hidden=false;document.addEventListener('visibilitychange',()=>hidden=document.hidden);
+let drops=[];let nextDrop=cfg().lluvia.primeraGota,last=0,lk=0,hidden=false,rainOn=false;document.addEventListener('visibilitychange',()=>hidden=document.hidden);
 const __RS=window.__glass.sprite(9);function rainFrame(now){if(now>nextDrop){const x=Math.random()*VW,y=Math.random()*VH;poke(x,y,1,18);drops.push({x,y,t:now});nextDrop=now+rango(cfg().lluvia.cada);if(Math.random()<.35)setTimeout(()=>poke(x+(Math.random()-.5)*90,y+(Math.random()-.5)*90,1,12),320)}
  for(let y=1;y<ch-1;y++)for(let x=1;x<cw-1;x++){const i=y*cw+x;b2[i]=((b1[i-1]+b1[i+1]+b1[i-cw]+b1[i+cw])*.5-b2[i])*.988}
- const tmp=b1;b1=b2;b2=tmp;rx.clearRect(0,0,VW,VH);rx.font='500 11px "Geist",sans-serif';rx.textAlign='center';rx.textBaseline='middle';
- for(let y=2;y<ch-2;y+=2)for(let x=2;x<cw-2;x+=2){const i=y*cw+x,v=Math.abs((b1[i-1]-b1[i+1])+(b1[i-cw]-b1[i+cw]));if(v<1.5)continue;
-  const al=Math.min(.55,.1+v/40),S=v<4?5:v<10?7:9;rx.globalAlpha=al;if(v>9){rx.fillStyle='rgba(214,96,150,.6)';rx.fillRect(x*CELL-S/2,y*CELL-S/2,S,S)}rx.drawImage(__RS,x*CELL-S/2,y*CELL-S/2,S,S)}rx.globalAlpha=1;;drops=drops.filter(d=>now-d.t<420);for(const d of drops){const k=(now-d.t)/420;rx.fillStyle=`rgba(238,242,232,${(.75*(1-k)).toFixed(2)})`;rx.font='600 '+(9+k*6|0)+'px "Geist",sans-serif';rx.fillText(k<.35?'•':k<.7?'o':'○',d.x,d.y)}}
+ const tmp=b1;b1=b2;b2=tmp;
+ // primero las celdas que se ven (v ≥ 1.5); sin celdas ni gotas, y sin nada pintado del fotograma anterior, el lienzo no se toca
+ const cells=[];for(let y=2;y<ch-2;y+=2)for(let x=2;x<cw-2;x+=2){const i=y*cw+x,v=Math.abs((b1[i-1]-b1[i+1])+(b1[i-cw]-b1[i+cw]));if(v>=1.5)cells.push(x,y,v)}
+ drops=drops.filter(d=>now-d.t<420);if(!cells.length&&!drops.length&&!rainOn)return;rainOn=cells.length>0||drops.length>0;
+ rx.clearRect(0,0,VW,VH);rx.textAlign='center';rx.textBaseline='middle';
+ for(let j=0;j<cells.length;j+=3){const x=cells[j],y=cells[j+1],v=cells[j+2];
+  const al=Math.min(.55,.1+v/40),S=v<4?5:v<10?7:9;rx.globalAlpha=al;if(v>9){rx.fillStyle='rgba(214,96,150,.6)';rx.fillRect(x*CELL-S/2,y*CELL-S/2,S,S)}rx.drawImage(__RS,x*CELL-S/2,y*CELL-S/2,S,S)}rx.globalAlpha=1;for(const d of drops){const k=(now-d.t)/420;rx.fillStyle=`rgba(238,242,232,${(.75*(1-k)).toFixed(2)})`;rx.font='600 '+(9+k*6|0)+'px "Geist",sans-serif';rx.fillText(k<.35?'•':k<.7?'o':'○',d.x,d.y)}}
 let T0=performance.now(),lt=performance.now();
 function koiSep(dt){for(let a=0;a<koi.length;a++)for(let b=a+1;b<koi.length;b++){const A=koi[a],B=koi[b],L=Math.max(A.len,B.len),R=L*.2,Rs=L*.95;
   for(const [F,O] of [[A,B],[B,A]]){const h=F.pts[0];let best=1e9,bp=null;for(const q of O.pts){const d=Math.hypot(q.x-h.x,q.y-h.y);if(d<best){best=d;bp=q}}
