@@ -4,7 +4,7 @@ const C=4;
 const pads=document.createElement('div');pads.id='pads';document.body.appendChild(pads);
 const kop=()=>window.__kop?window.__kop():1,live=()=>kop()>=.5; // por debajo del 50% visibles, no se pueden coger
 const sync=()=>pads.classList.toggle('off',!live());addEventListener('scroll',sync,{passive:true});
-let W,H,cols,rows,b1,b2,img,running=true,t=0;
+let W,H,cols,rows,b1,b2,img,running=true,t=0,still=false;
 // piezas: [img, x%, y%, ancho desktop, ancho móvil, rot, round]
 const items=[]; // nenúfares; viven en #pads, fijos en pantalla (coordenadas de pantalla)
 // hojas de loto interactivas (5, 2 con flor)
@@ -23,7 +23,7 @@ function layout(){const r=hero.getBoundingClientRect();W=r.width;H=r.height;
   o.hx+=r.left;o.hy+=r.top+scrollY;if(!o.x){o.x=o.hx;o.y=o.hy}})}
 // onda en el agua a partir de un punto en pantalla
 function pokeAt(o,x,y,r,a){const hr=hero.getBoundingClientRect();poke(x-hr.left,y-hr.top,r,a)}
-function poke(x,y,r,a){if(window.__pond){const hr=hero.getBoundingClientRect();window.__pond.poke(x+hr.left,y+hr.top,Math.max(1,Math.round(r*.6)),Math.min(30,a*.2))}const cx=x/C|0,cy=y/C|0;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const X=cx+i,Y=cy+j;if(X<1||Y<1||X>=cols-1||Y>=rows-1)continue;const d=Math.hypot(i,j);if(d<=r)b1[Y*cols+X]+=a*(1-d/(r+1))}}
+function poke(x,y,r,a){still=false;if(window.__pond){const hr=hero.getBoundingClientRect();window.__pond.poke(x+hr.left,y+hr.top,Math.max(1,Math.round(r*.6)),Math.min(30,a*.2))}const cx=x/C|0,cy=y/C|0;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const X=cx+i,Y=cy+j;if(X<1||Y<1||X>=cols-1||Y>=rows-1)continue;const d=Math.hypot(i,j);if(d<=r)b1[Y*cols+X]+=a*(1-d/(r+1))}}
 // ratón
 let mx=-1e3,my=-1e3,mvx=0,mvy=0,held=null; // ratón en coordenadas de pantalla
 const inHero=(x,y)=>{const r=hero.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom};
@@ -33,12 +33,13 @@ items.forEach(o=>{o.e.addEventListener('pointerdown',e=>{e.preventDefault();o.e.
  o.e.addEventListener('pointermove',e=>{if(!o.drag)return;const x=e.clientX,y=e.clientY;o.tx=x-o.ox;o.ty=y-o.oy});
  const up=()=>{if(!o.drag)return;o.drag=false;held=null;o.dv=-.09;pokeAt(o,o.x,o.y,6,140)};o.e.addEventListener('pointerup',up);o.e.addEventListener('pointercancel',up)});
 function step(){t++;sync();
- // agua
- for(let y=1;y<rows-1;y++)for(let x=1;x<cols-1;x++){const i=y*cols+x;b2[i]=((b1[i-1]+b1[i+1]+b1[i-cols]+b1[i+cols])*.5-b2[i])*.972}
+ // agua: en calma (pico < 0.05) deja de simular y de pintar hasta el próximo poke()
+ if(!still){let pk=0;
+ for(let y=1;y<rows-1;y++)for(let x=1;x<cols-1;x++){const i=y*cols+x,v=((b1[i-1]+b1[i+1]+b1[i-cols]+b1[i+cols])*.5-b2[i])*.972;b2[i]=v;if(v>pk)pk=v;else if(-v>pk)pk=-v}
  const tmp=b1;b1=b2;b2=tmp;
  const d=img.data;for(let y=1;y<rows-1;y++)for(let x=1;x<cols-1;x++){const i=y*cols+x,s=(b1[i-1]-b1[i+1])+(b1[i-cols]-b1[i+cols]),o=i*4;
   if(s>0){d[o]=d[o+1]=d[o+2]=255;d[o+3]=Math.min(150,s*3)}else{d[o]=40;d[o+1]=85;d[o+2]=100;d[o+3]=Math.min(38,-s*1)}}
- wx.putImageData(img,0,0);
+ wx.putImageData(img,0,0);if(pk<.05)still=true}
  // piezas
  items.forEach(o=>{
   if(o.drag){const nx=o.x+((o.tx??o.x)-o.x)*.35,ny=o.y+((o.ty??o.y)-o.y)*.35;o.vx=nx-o.x;o.vy=ny-o.y;o.x=nx;o.y=ny;o.dv+=(1-o.dep)*.02}
@@ -51,7 +52,6 @@ function step(){t++;sync();
   const sp=Math.hypot(o.vx,o.vy);if(sp>1.2&&t%3==0)pokeAt(o,o.x,o.y+o.hh*.35,2,sp*4);
   const bob=Math.sin(t*.025+o.ph)*5,tilt=o.rot+Math.sin(t*.018+o.ph)*2+o.vx*1.2,dep=Math.max(0,o.dep);
   o.e.style.transform=`translate(${o.x-o.ww/2}px,${o.y-o.hh/2+bob+o.dep*26}px) rotate(${tilt}deg) scale(${1-dep*.1})`;
-  o.e.style.filter=dep>.02?`blur(${dep*1.4}px) saturate(${1-dep*.45}) brightness(${1-dep*.12})`:'';
   o.e.style.setProperty('--dep',dep.toFixed(3))});
  mvx*=.8;mvy*=.8}
 function loop(){if(running)step();requestAnimationFrame(loop)}
