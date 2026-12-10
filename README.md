@@ -19,8 +19,10 @@ css/
   main.css            base styles
   ajustes.css         later adjustments (cascade on top of main.css)
   proyecto.css        project detail page
+  components/         one file per component, mobile rules included (pill-button loads first: it is the shared base; then header, carousel, about-tags, work-card)
 js/
   data.js             projects: cards, carousel and project pages (edit here to add/change a project)
+  settings.js         effect settings, one set for desktop and one for mobile (< 620 px): koi, rain, lily pads, small fish, carousel
   lib/                shared helpers that define globals (load first)
   effects/            canvas/animation effects (sea, koi pond, fish, pointer…)
   sections/           behaviour of each page section (work grid, carousel, about, project…)

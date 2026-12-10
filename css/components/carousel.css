@@ -1,0 +1,20 @@
+/* ── Carrusel de la portada ────────────────────────────────────────────────
+   --car-img: alto de las imágenes. La ondulación y el hundimiento de las
+   tarjetas se ajustan en js/settings.js (carrusel.ondulacion).
+   En móvil, debajo, el botón "See all work" lleva a Selected work. */
+
+.car{--car-img:clamp(190px,16.2vw,280px);position:relative;z-index:5;margin-top:clamp(70px,12vh,140px);padding:56px 0;overflow:visible;overflow-x:clip;cursor:grab;touch-action:pan-y;user-select:none}
+.car:active{cursor:grabbing}
+.track{display:flex;align-items:flex-end;gap:clamp(16px,2vw,32px);width:max-content;padding-left:3vw;will-change:transform}
+.cs{flex:none;margin:0;transform-origin:50% 60%;will-change:transform,filter,opacity}
+.cs img{display:block;width:auto;height:var(--car-img);border-radius:16px;pointer-events:none;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 24px 44px -26px rgba(0,0,0,.8)}
+.cs figcaption{margin-top:10px;opacity:.85;color:var(--ink);white-space:nowrap}
+.see-work{display:none}
+
+@media(max-width:620px){
+  .car{--car-img:120px;margin-top:40px;padding:28px 0 36px}
+  .track{gap:12px}
+  .cs img{border-radius:12px}
+  .cs figcaption{margin-top:8px}
+  .see-work{display:inline-flex;align-self:center;position:relative;z-index:5}
+}

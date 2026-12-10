@@ -1,0 +1,11 @@
+/* ── About: etiquetas de disciplinas (encima de "See more") ────────────────
+   Texto rosa con una ola suave; --dl (en el HTML) desfasa la animación. */
+
+.ab-tags{display:flex;flex-wrap:wrap;gap:12px 30px;max-width:680px;margin-top:34px;pointer-events:none}
+.tg{display:inline-flex;align-items:center;line-height:1.2;white-space:nowrap;color:#ee7fae;animation:tgw 5.2s ease-in-out var(--dl) infinite}
+@keyframes tgw{0%,100%{transform:translateY(0);opacity:.88;text-shadow:none}50%{transform:translateY(-3px);opacity:1;text-shadow:0 0 16px rgba(238,127,174,.65)}}
+
+@media(max-width:620px){
+  .ab-tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+  .tg{white-space:normal}
+}

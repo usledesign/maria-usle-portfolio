@@ -7,7 +7,7 @@ const cx=v=>Math.max(M,Math.min(innerWidth-M,v)),cy=v=>Math.max(-4000,Math.min(i
 // zona: 'hero' = en la portada, fijo en pantalla y desvaneciéndose con los peces grandes; 'hidden' = desvanecido, esperando 1,5 s; 'page' = vive en la página
 const kop=()=>window.__kop?window.__kop():0;let zone=kop()>.01?'hero':'page',hidT=0,exX=0,exTop=0,wasOff=0,fdX=0,fdY=0,alpha=zone=='hero'?kop():1;window.__sfA=()=>alpha;
 // el pez vive en la página, no en la pantalla: al hacer scroll se queda atrás y solo después vuelve a acercarse
-const calm=()=>now()-lastS<1000;
+const calm=()=>now()-lastS<cfg().pezPequeno.calmaTrasScroll,fuera=()=>cfg().pezPequeno.esperaFuera;
 function visible(){return[...document.querySelectorAll(SEL)].filter(e=>{const r=e.getBoundingClientRect();return r.width>8&&r.bottom>70&&r.top<innerHeight&&r.right>0&&r.left<innerWidth})}
 // esquina de una pieza en coordenadas de pantalla
 function corner(it,sx,sy){return[it.x+sx*(it.ww/2+6),it.y+sy*(it.hh/2+6)]}
@@ -19,7 +19,7 @@ function stopPush(){push=null;f.classList.remove('front')}
 function pick(){stopPush();const T1=now();
  // con scroll reciente: deambula alrededor de su sitio en la página, sin perseguir lo que hay en pantalla
  if(calm()){mode='wander';tgt={x:cx(x+(Math.random()-.5)*220),y:y+(Math.random()-.5)*140};return}
- if(y<40||y>innerHeight){if(!offT)offT=T1;if(T1-offT<1500){mode='wander';tgt={x:cx(x+(Math.random()-.5)*220),y:y+(Math.random()-.5)*140};return}
+ if(y<40||y>innerHeight){if(!offT)offT=T1;if(T1-offT<fuera()){mode='wander';tgt={x:cx(x+(Math.random()-.5)*220),y:y+(Math.random()-.5)*140};return}
   // vuelve: reaparece justo fuera del borde por el que se fue y entra nadando
   x=exX;y=exTop?Math.max(y,-60):Math.min(y,innerHeight+60);back=1}else offT=0;const w=W(),hr=w&&w.hero.getBoundingClientRect();
  if(w&&hr.bottom>innerHeight*.45&&hr.top<innerHeight*.3&&!w.busy()&&kop()>=.5&&Math.random()<.35){
@@ -37,7 +37,7 @@ pick();
 (function loop(){t++;const T=now();const ds=scrollY-sy0;sy0=scrollY;
  const ko=kop();if(ko>.01)zone='hero';else if(zone=='hero'){zone='hidden';hidT=T;fdX=x;fdY=y}
  // pasado 1,5 s desvanecido, entra nadando por el borde más cercano a donde se desvaneció
- if(zone=='hidden'&&T-hidT>1500){zone='page';alpha=1;lastS=-1e4;offT=T-2000;
+ if(zone=='hidden'&&T-hidT>fuera()){zone='page';alpha=1;lastS=-1e4;offT=T-fuera()-1;
   const e=[fdX,innerWidth-fdX,fdY,innerHeight-fdY],m=Math.min(...e);x=fdX;y=fdY;
   if(m==e[0])x=-60;else if(m==e[1])x=innerWidth+60;else if(m==e[2])y=-60;else y=innerHeight+60;
   exX=cx(x);exTop=y<0;wasOff=1;pick()}
@@ -46,14 +46,14 @@ pick();
  // fuera de pantalla: pasado el scroll espera 1,5 s y vuelve
  // fuera de pantalla: recuerda por dónde salió
  const off=y<40||y>innerHeight;if(off&&!wasOff){exX=x;exTop=y<40}wasOff=off;
- if(!off){offT=0;back=0}else if(!calm()&&mode!='call'){if(!offT)offT=T;else if(!back&&T-offT>1500)pick()}let p=point();
+ if(!off){offT=0;back=0}else if(!calm()&&mode!='call'){if(!offT)offT=T;else if(!back&&T-offT>fuera())pick()}let p=point();
  if(!p){pick();p=point()||[x,y]}
  // empujar: el pez se queda pegado a la esquina y la pieza avanza
  if(mode=='push'){const it=tgt.item,w=W();
   if(T>until||w.busy()||it.drag||Math.hypot(p[0]-x,p[1]-y)>40){pick();p=point()||[x,y]}
   else{it.vx+=tgt.dx*.2;it.vy+=tgt.dy*.2;if(t%6==0)w.poke(p[0]-w.hero.getBoundingClientRect().left,p[1]-w.hero.getBoundingClientRect().top,2,40)}}
  if(mode=='inspect'||mode=='rest'){if(T>until){pick();p=point()||[x,y]}else p=[p[0]+Math.sin(t*.03)*10,p[1]+Math.cos(t*.04)*6]}
- const dx=p[0]-x,dy=p[1]-y,d=Math.hypot(dx,dy),max=mode=='call'?5:mode=='push'?6:mode=='approach'?2.5:calm()?.9:1.9;
+ const dx=p[0]-x,dy=p[1]-y,d=Math.hypot(dx,dy),V=cfg().pezPequeno.velocidad,max=mode=='call'?V.llamada:mode=='push'?V.empujar:mode=='approach'?V.acercarse:calm()?V.durante_scroll:V.paseo;
  const want=Math.min(max,d*(mode=='push'?.3:.05));vx+=((dx/(d||1))*want-vx)*(mode=='push'?.3:.06);vy+=((dy/(d||1))*want-vy)*(mode=='push'?.3:.06);
  x=Math.max(-80,Math.min(innerWidth+80,x+vx));y=cy(y+vy);
  if(mode=='approach'&&T>until){pick()}

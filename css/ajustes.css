@@ -2,28 +2,13 @@
 .mq-t span::after,.mq-all span:not(:last-child)::after,.hero .kicker .status::before{width:8px;height:8px;border-radius:24%;border:1px solid rgba(255,255,255,.5);background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.08)),#95245c;box-sizing:border-box}
 
 .hero .kicker .status::before{animation:otw 1.8s ease-in-out infinite;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.08)),#34c46b}
-/* tags como texto */
-
-.ab-tags .tg{border:0;background:none;box-shadow:none;-webkit-backdrop-filter:none!important;backdrop-filter:none;padding:0;color:#ee7fae;display:inline-flex;align-items:center}
-.ab-tags .tg:not(:last-child)::after{width:8px;height:8px;border-radius:24%;background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.08)),#c24a82;margin:0 16px;flex:none;border:1px solid rgba(255,255,255,.45);box-sizing:border-box;content:none;display:none}
-/* tags: sin separador, con ola suave */
-
-
-.ab-tags .tg{animation:tgw 5.2s ease-in-out var(--dl) infinite!important}
-
-@media(prefers-reduced-motion:reduce){.ab-tags .tg{animation:none!important;opacity:1}}
-
-
-
-header .talk{background:linear-gradient(135deg,rgba(255,244,230,.22),rgba(255,244,230,.06))!important;color:#fff4e6!important;border:1px solid rgba(255,244,230,.36);-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.08),0 10px 28px -12px rgba(0,0,0,.55)}
-header .talk:hover{background:linear-gradient(135deg,rgba(255,244,230,.34),rgba(255,244,230,.12))!important;color:#fff!important}
 /* see all works: indicador de scroll, sin botón */
 /* menos aire entre secciones */
 
 .hero{padding-bottom:clamp(24px,4vh,48px)}
 .ab{row-gap:clamp(36px,4vw,56px)}
 
-@media(max-width:620px){.hero{padding-bottom:32px}}
+@media(max-width:620px){.hero{padding-bottom:12px}}
 /* ronda 3: proporciones, pista de clic, contraste, nombre en serif */
 
 /* selected work: rejilla con proporciones fijas */
@@ -31,14 +16,10 @@ header .talk:hover{background:linear-gradient(135deg,rgba(255,244,230,.34),rgba(
 #grid .hcard{margin:0;width:100%;cursor:pointer;outline:none}
 #grid .hcard .m{aspect-ratio:4/5;height:auto;border-radius:14px}
 #grid .hcard .m img:first-child,#grid .hcard .m img+img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-#grid .hcard .m span{display:inline-flex;align-items:center;gap:8px;right:14px;bottom:14px;padding:9px 9px 9px 16px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.02)),rgba(8,20,16,.78);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);color:#fff;font-size:var(--fs-label);letter-spacing:.14em;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px -10px rgba(0,0,0,.6)}
-#grid .hcard .m span::after{content:'\2197';display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#95245c;font-size:13px;letter-spacing:0}
 #grid .hcard .m::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 0 rgba(238,127,174,0);transition:box-shadow .45s;pointer-events:none}
 #grid .hcard:hover .m::after,#grid .hcard:focus-visible .m::after{box-shadow:inset 0 0 0 2px rgba(238,127,174,.85)}
-#grid .hcard:hover .m span,#grid .hcard:focus-visible .m span{opacity:1;translate:0}
 #grid .hcard .info .r1 b{transition:color .3s}
 #grid .hcard:hover .info .r1 b{color:#ee7fae}
-@media(hover:none){#grid .hcard .m span{opacity:1;translate:0;padding:5px;font-size:0;gap:0}}
 @media(max-width:900px){#grid.wlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){#grid.wlist{gap:30px 14px}}
 /* contraste texto pequeño */
@@ -50,8 +31,6 @@ header .talk:hover{background:linear-gradient(135deg,rgba(255,244,230,.34),rgba(
 .bn-d{line-height:1.5;font-size:clamp(15px,1.15vw,17px)!important;color:#dbe5dc!important}
 
 .kicker.bn-k{font-size:clamp(14px,1.1vw,16px)!important}
-.ab-tags .tg{opacity:1}
-@keyframes tgw{0%,100%{transform:translateY(0);opacity:.88;text-shadow:none}50%{transform:translateY(-3px);opacity:1;text-shadow:0 0 16px rgba(238,127,174,.65)}}
 
 /* nombre en Instrument Serif */
 html body .hero .bnw .bn,html body .hero .bnw .bn-pink{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:.07em;line-height:.82;font-size:var(--bnfs,clamp(64px,19vw,320px))}

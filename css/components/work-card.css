@@ -1,0 +1,13 @@
+/* ── Selected work: botón "View project" sobre la portada ─────────────────
+   Ordenador: píldora con texto + flecha, aparece al pasar el ratón.
+   Móvil (≤620 px): solo la flecha, siempre visible, en la esquina. */
+
+.hcard .go{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;padding:9px 9px 9px 16px;border-radius:99px;color:#fff;border:1px solid rgba(255,255,255,.35);background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.02)),rgba(8,20,16,.78);-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px -10px rgba(0,0,0,.6);opacity:0;translate:0 8px;transition:opacity .45s,translate .45s}
+.hcard .go::after{content:'\2197';display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#95245c;font-size:13px;letter-spacing:0}
+.hcard:hover .go,.hcard:focus-visible .go{opacity:1;translate:0}
+@media(hover:none){.hcard .go{opacity:1;translate:0}}
+
+@media(max-width:620px){
+  .hcard .go{right:10px;bottom:10px;padding:4px;opacity:1;translate:0}
+  .hcard .go-l{display:none}
+}

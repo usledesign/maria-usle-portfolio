@@ -3,6 +3,7 @@
    La dirección de cada ficha sale del título: "Señorita" -> #/senorita
 
    title, subtitle, year  textos de la tarjeta y de la cabecera de la ficha
+   short                  (opcional) título corto para el carrusel del hero, si title es largo
    cover                  imagen de portada
    hover                  imagen al pasar el ratón ('' = la portada se amplía)
    tags                   categorías; los filtros usan Branding, Advertising, Packaging, Illustration, Photography
@@ -239,6 +240,7 @@ const PROJECTS = [
   },
   {
     title: "Product photography",
+    short: "Photography",
     subtitle: "Beer brands in natural settings",
     year: "2024",
     cover: "img/product-photography_portada.jpg",

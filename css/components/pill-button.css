@@ -1,0 +1,20 @@
+/* ── Botón píldora de cristal con icono en círculo ─────────────────────────
+   Lo usan "See more" (About) y "See all work" (hero en móvil).
+   <… class="pill"><span>Texto</span><i class="i-plus|i-down" aria-hidden="true"></i></…>
+   La tipografía viene del sistema de etiquetas de main.css. */
+
+.pill{display:inline-flex;align-items:center;gap:18px;padding:9px 9px 9px 24px;border-radius:99px;line-height:1;color:var(--ink);cursor:pointer;border:1px solid rgba(255,255,255,.28);background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 55%,rgba(255,255,255,.08));-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.08),0 10px 30px -14px rgba(0,0,0,.6);transition:background .35s,color .35s}
+.pill:hover{transform:translateY(-2px);background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.08))}
+.pill i{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:#95245c;transition:transform .5s cubic-bezier(.3,1.4,.4,1)}
+
+/* + : gira al pasar el ratón y se convierte en − al desplegar (aria-expanded) */
+.i-plus::before,.i-plus::after{content:'';position:absolute;left:50%;top:50%;width:11px;height:1.5px;margin:-.75px 0 0 -5.5px;background:#fff4e6;transition:transform .4s}
+.i-plus::after{transform:rotate(90deg)}
+.pill:hover .i-plus{transform:rotate(90deg)}
+.pill[aria-expanded=true] .i-plus{transform:rotate(180deg)}
+.pill[aria-expanded=true] .i-plus::after{transform:rotate(0)}
+.pill[aria-expanded=true]:hover .i-plus{transform:rotate(270deg)}
+
+/* ↓ : baja un poco al pasar el ratón */
+.i-down::before{content:'\2193';position:absolute;inset:0;display:grid;place-items:center;color:#fff4e6;font-size:14px;letter-spacing:0}
+.pill:hover .i-down{transform:translateY(2px)}
