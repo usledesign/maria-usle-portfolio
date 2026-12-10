@@ -34,7 +34,7 @@ const SETTINGS = {
   },
   movil: {
     koi: {
-      cantidad: 3,
+      cantidad: 0,                // de momento sin peces grandes en móvil (el pequeño sigue); antes 3
       profundos: [2],
       largo: [78, 106],
       velocidad: [13, 23],
